@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the student, teacher and admin features of the Student Management System.">
+  <title>Features — Student Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text">Student Management System<small>STUDENT PORTAL</small></span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/index.html">Home</a><a href="/about.html">About</a><a href="/features.html">Features</a>
+        <a href="/students.html">Student Directory</a><a href="/contact.html">Contact</a>
+        <a class="btn btn-navy nav-cta" href="/login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head"><div class="container"><span class="eyebrow">Platform features</span><h1>Capabilities built for real administration</h1><p>From a privacy-safe public directory to a full admin control centre, each feature has a clear purpose.</p></div></div>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          <div class="card"><div class="card-icon">＋</div><h3>Student management</h3><p>Add, edit, delete, search, filter, sort and inspect student records with clear validation messages.</p></div>
+          <div class="card"><div class="card-icon">⌕</div><h3>Fast search</h3><p>Find records by name, roll number, course, branch or email from the authenticated dashboards.</p></div>
+          <div class="card"><div class="card-icon">▤</div><h3>Smart pagination</h3><p>Browse large cohorts with configurable page size and sortable table columns.</p></div>
+          <div class="card"><div class="card-icon">◎</div><h3>Statistics</h3><p>See totals, averages, mark ranges and course distribution at a glance.</p></div>
+          <div class="card"><div class="card-icon">✓</div><h3>Original C++ validation</h3><p>Email, roll number, contact number and mark checks run through a compiled bridge built from the original source.</p></div>
+          <div class="card"><div class="card-icon">◈</div><h3>Role-based access</h3><p>Public, teacher and admin views are separated on the server, not merely hidden in the interface.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center"><span class="eyebrow">Access levels</span><h2>Clear responsibilities, no overlap</h2><p class="lead">Teachers manage their own students. Administrators manage the whole system.</p></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Capability</th><th>Public</th><th>Teacher</th><th>Admin</th></tr></thead>
+            <tbody>
+              <tr><td class="primary-cell">View name &amp; roll number</td><td><span class="pill pill-green">Yes</span></td><td><span class="pill pill-green">Yes</span></td><td><span class="pill pill-green">Yes</span></td></tr>
+              <tr><td class="primary-cell">View private student fields</td><td><span class="pill pill-red">No</span></td><td><span class="pill pill-blue">Own students</span></td><td><span class="pill pill-green">All</span></td></tr>
+              <tr><td class="primary-cell">Add / edit / delete students</td><td><span class="pill pill-red">No</span></td><td><span class="pill pill-blue">Own students</span></td><td><span class="pill pill-green">All</span></td></tr>
+              <tr><td class="primary-cell">Manage teachers &amp; permissions</td><td><span class="pill pill-red">No</span></td><td><span class="pill pill-red">No</span></td><td><span class="pill pill-green">Yes</span></td></tr>
+              <tr><td class="primary-cell">Generate / reset teacher codes</td><td><span class="pill pill-red">No</span></td><td><span class="pill pill-red">No</span></td><td><span class="pill pill-green">Yes</span></td></tr>
+              <tr><td class="primary-cell">System settings &amp; messages</td><td><span class="pill pill-red">No</span></td><td><span class="pill pill-red">No</span></td><td><span class="pill pill-green">Yes</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Security &amp; data</span>
+          <h2>Secure by construction</h2>
+          <p class="lead">Authentication uses password hashing and signed, httpOnly sessions. Teacher login also requires a separately generated teacher code — the code alone is never enough.</p>
+          <ul class="feature-list">
+            <li>Server-side role and ownership checks on every mutation</li>
+            <li>Unique roll numbers and duplicate protection</li>
+            <li>Row Level Security policies in the Supabase schema</li>
+            <li>Rate limiting on login, contact and code reset</li>
+            <li>No secrets or private records in frontend code</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Architecture</span>
+          <div class="detail-grid mt-16">
+            <div class="detail-item"><span>Frontend</span><strong>HTML5 · CSS3 · Vanilla JS</strong></div>
+            <div class="detail-item"><span>Backend</span><strong>Node.js · Express</strong></div>
+            <div class="detail-item"><span>Database</span><strong>Supabase PostgreSQL</strong></div>
+            <div class="detail-item"><span>Local mode</span><strong>SQLite demo database</strong></div>
+            <div class="detail-item"><span>Core logic</span><strong>Compiled C++ bridge</strong></div>
+            <div class="detail-item"><span>Deployment</span><strong>Vercel · Render</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container cta-band"><div><h2>Try the role dashboards</h2><p>Use the demo credentials shown on the login page to explore teacher and admin workflows.</p></div><div class="cta-actions"><a class="btn btn-primary" href="/login.html">Open login</a><a class="btn btn-outline" href="/students.html">Public directory</a></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text"><span data-institution>Student Management System</span><small>STUDENT PORTAL</small></span></a><p class="small muted mt-16">A secure, responsive student records platform built on a proven C++ foundation.</p></div>
+      <div><h4>Platform</h4><ul><li><a href="/features.html">Features</a></li><li><a href="/about.html">About</a></li><li><a href="/students.html">Directory</a></li></ul></div>
+      <div><h4>Access</h4><ul><li><a href="/login.html">Teacher login</a></li><li><a href="/login.html">Admin login</a></li><li><a href="/contact.html">Contact support</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><span class="small" data-contact-email>admissions@northstar.example</span></li><li><a href="/contact.html">Send a message</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-year></span> <span data-institution>Student Management System</span>. All rights reserved.</span><span>Privacy-first by design</span></div>
+  </footer>
+  <script type="module" src="/js/public.js"></script>
+</body>
+</html>

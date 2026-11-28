@@ -1,0 +1,83 @@
+# Implementation progress
+
+Project root: `project/student management system` (relative to the home folder opened in the editor).
+
+Status: **all 12 phases implemented and tested locally**. No Git push or deployment has been performed.
+
+## Phase 1 — Inspect original C++ project — COMPLETE
+- `student.cpp`: full console application (add/display/search/modify/delete) with file storage in `studentRecord.txt` and validators for email, roll number and 10-digit contact number.
+- `studenta.cpp`: earlier in-memory version (roll, name, marks).
+- `studentRecord.txt`: original records, `|||` delimited.
+- Unrelated exercises (`prime.cpp`, etc.) left untouched.
+
+## Phase 2 — Backup + project structure — COMPLETE
+- Original source/data copied byte-identically to `backup/original-cpp/` (SHA-256 verified).
+- Created `package.json`, `.gitignore`, `.env.example`, local `.env` (gitignored), `README.md`.
+- Created the server, frontend, database adapter and C++ bridge structure.
+
+## Phase 3 — C++ integration — COMPLETE
+- `cpp/student_validator.cpp` includes the unchanged `student.cpp`, renaming only its `main`.
+- `cpp/compile.sh` compiles `cpp/build/student_validator`; Node calls it over stdin/stdout.
+- Bridge commands: `ping`, `version`, `email`, `roll`, `contact`, `mark <value> <min> <max>`.
+- Backend fails fast at startup if the binary is missing or unresponsive.
+
+## Phase 4 — Backend architecture — COMPLETE
+- `server/config.js`, `server/app.js`, `server/index.js`.
+- Routes, controllers, middleware, validation, crypto/session helpers, DB adapters.
+- Express 4 async-handler wrapper forwards rejected promises to error middleware.
+- Consistent errors: `{ ok: false, error: { code, message, details? } }`.
+- Signed httpOnly sessions, scrypt password hashing, AES-GCM encrypted teacher codes.
+- Rate limits on login, contact and teacher-code reset; allow-listed sort columns.
+
+## Phase 5 — Database — COMPLETE
+- Demo mode: real SQLite at `data/demo.db`, seeded from the original legacy records.
+- Supabase mode: service-role server adapter.
+- `supabase/schema.sql`: tables, PK/FK/unique constraints, indexes, triggers, updated-at timestamps, RLS policies and a `public_students` view exposing only name + roll number.
+- `supabase/seed.sql`: default settings and `bootstrap_admin(email)` helper.
+- `.env.example` documents every variable; no secrets in the frontend.
+
+## Phase 6 — Public pages — COMPLETE
+- Home, About, Features, Student Directory, Contact and Login pages.
+- Responsive header/menu, cards, tables, pagination, states, toasts and modals.
+- Directory renders **only** Student Name and Roll Number.
+
+## Phase 7 — Teacher dashboard — COMPLETE
+- Overview with scoped statistics, student list with search/filter/sort/pagination.
+- Add/edit/delete students, detailed view, profile and teacher-code display.
+- Teachers manage only their own students unless an admin grants wider permission.
+
+## Phase 8 — Admin dashboard — COMPLETE
+- Full student management, statistics, teacher CRUD, permission flags and codes.
+- Teacher activation/deactivation, contact inbox, settings editor and admin profile.
+
+## Phase 9 — Validation and UX — COMPLETE
+- Unique roll numbers, required fields, email/phone/mark-range checks, duplicate errors.
+- C++ validation on every student create/update; mark range configurable via settings.
+- Field-level and global error messages, loading indicators and confirmation dialogs.
+
+## Phase 10 — Security — COMPLETE
+- Server-side RBAC and ownership checks on every private endpoint.
+- Teacher code required in addition to the password; hashed and encrypted at rest.
+- No plain-text passwords, no trusted frontend role, no frontend secrets.
+- Security headers/CSP, parameterised queries, rate limiting.
+
+## Phase 11 — Testing — COMPLETE
+- `tests/api.test.js`: public privacy, login, CRUD, validation, teacher ownership, admin teacher management, settings/messages and rate limiting.
+- `tests/frontend.test.js`: pages/assets over HTTP, links, privacy markup, dashboard sections, labels, no inline handlers/secrets, responsive CSS.
+- `tests/cpp.test.js`: original file hashes, bridge reuse, validator matrix, original CLI add/search/modify/delete regression in a temp folder.
+- `tests/integration.test.js`: HTTP → API → logged C++ bridge → SQLite → public directory.
+- `npm test`: **31 passed, 0 failed** (C++ build + 4 suites).
+
+## Phase 12 — Documentation and deployment prep — COMPLETE
+- `README.md`: setup, demo credentials, Supabase setup, API reference, security notes, testing and deployment.
+- `Dockerfile`, `.dockerignore`, `render.yaml` and `vercel.json.example` added.
+- `.gitignore` excludes `.env`, dependencies, databases and build artefacts.
+- No commit, push or remote deployment performed.
+
+## Demo credentials
+- Admin: `admin@demo.local` / `Admin@12345`
+- Teacher: `teacher@demo.local` / `Teacher@123` / `TCH-DEMO-2026`
+
+## Known limitation
+- Supabase production mode cannot be live-tested without project credentials. The schema, seed, adapter and RLS policies are complete, but a real Supabase project must be connected before deployment.
+- Browser automation is not installed; browser-level behaviour was verified through HTTP/static tests and manual cURL checks.

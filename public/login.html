@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Secure login for teachers and administrators.">
+  <title>Login — Student Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text">Student Management System<small>STUDENT PORTAL</small></span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/index.html">Home</a><a href="/about.html">About</a><a href="/features.html">Features</a>
+        <a href="/students.html">Student Directory</a><a href="/contact.html">Contact</a>
+        <a class="btn btn-navy nav-cta" href="/login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text">Student Management System<small>SECURE ACCESS</small></span></a>
+      <span class="eyebrow">Dashboard access</span>
+      <h1 class="mt-16">Welcome back</h1>
+      <p class="muted small">Sign in to manage students, teachers and system settings.</p>
+
+      <form id="login-form" class="mt-24" novalidate>
+        <div class="field mb-16"><label for="login-role">Account type</label><select id="login-role" name="role"><option value="admin">Administrator</option><option value="teacher">Teacher</option></select></div>
+        <div class="field mb-16"><label for="login-email">Email address <span class="req">*</span></label><input id="login-email" name="email" type="email" autocomplete="username" required><span class="field-error"></span></div>
+        <div class="field mb-16"><label for="login-password">Password <span class="req">*</span></label><input id="login-password" name="password" type="password" autocomplete="current-password" required><span class="field-error"></span></div>
+        <div class="field hidden" id="code-field"><label for="login-code">Teacher code <span class="req">*</span></label><input id="login-code" name="teacherCode" autocomplete="off" placeholder="TCH-XXXX-XXXX"><span class="hint">Required in addition to your password.</span><span class="field-error"></span></div>
+        <div id="login-error" class="error-box hidden" role="alert"></div>
+        <button class="btn btn-primary btn-block mt-16" type="submit" id="login-submit">Sign in</button>
+      </form>
+
+      <div class="demo-note hidden" id="demo-note">
+        <strong>Demo mode credentials</strong><br>
+        Admin: <code>admin@demo.local</code> / <code>Admin@12345</code><br>
+        Teacher: <code>teacher@demo.local</code> / <code>Teacher@123</code> / <code>TCH-DEMO-2026</code>
+      </div>
+      <p class="small muted mt-16">Your role is determined by the server after authentication — it is never taken from this form.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom"><span>© <span data-year></span> <span data-institution>Student Management System</span>. All rights reserved.</span><a href="/index.html">Back to home</a></div>
+  </footer>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

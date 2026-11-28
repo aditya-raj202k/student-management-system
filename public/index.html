@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A professional student management system with role-based teacher and admin dashboards, secure authentication and a preserved C++ core.">
+  <title>Student Management System — Modern, secure, simple</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html" aria-label="Student Management System home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">Student Management System<small>STUDENT PORTAL</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/index.html">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/features.html">Features</a>
+        <a href="/students.html">Student Directory</a>
+        <a href="/contact.html">Contact</a>
+        <a class="btn btn-navy nav-cta" href="/login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Built for modern institutions</span>
+          <h1>Student records, organised with clarity and confidence.</h1>
+          <p class="lead">Manage admissions, academic details and student performance in one secure workspace — with dedicated areas for teachers and administrators.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/students.html">Explore directory</a>
+            <a class="btn btn-outline" href="/login.html">Teacher / Admin login</a>
+          </div>
+          <div class="hero-trust">
+            <span>Role-based access</span>
+            <span>Privacy-first directory</span>
+            <span>Original C++ logic</span>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Public student directory preview">
+          <div class="hero-card-head"><strong>Public directory</strong><span class="pill pill-green">Live preview</span></div>
+          <table class="mini-table">
+            <thead><tr><th>Student</th><th>Roll number</th></tr></thead>
+            <tbody id="hero-directory"><tr><td colspan="2" class="muted">Loading students…</td></tr></tbody>
+          </table>
+          <p class="hero-note">Public visitors only see student names and roll numbers. Contact details, marks and addresses stay inside authenticated dashboards.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight section-alt">
+      <div class="container stat-strip">
+        <div class="stat-card"><div class="value" id="stat-students">—</div><div class="label">Student records</div></div>
+        <div class="stat-card"><div class="value">3</div><div class="label">Access levels</div></div>
+        <div class="stat-card"><div class="value">100%</div><div class="label">Server-side permissions</div></div>
+        <div class="stat-card"><div class="value">C++</div><div class="label">Original validation core</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">What this system does</span>
+          <h2>Everything a modern student office needs</h2>
+          <p class="lead">A focused toolset for everyday student administration — no clutter, no unnecessary complexity.</p>
+        </div>
+        <div class="grid grid-3" id="home-features"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Student management overview</span>
+          <h2>One record, complete and consistent</h2>
+          <p class="lead">Every student record carries identity, course details, contact information, marks and audit data. Roll numbers are unique, required fields are validated, and duplicate entries are rejected.</p>
+          <ul class="feature-list">
+            <li>Add, search, filter, sort, edit and delete students</li>
+            <li>Automatic percentage from configured mark range</li>
+            <li>Created-by tracking and timestamps on every record</li>
+            <li>Detailed view with privacy-aware display</li>
+          </ul>
+          <a class="btn btn-outline mt-24" href="/features.html">See all features</a>
+        </div>
+        <div class="split-panel">
+          <h3>Record lifecycle</h3>
+          <div class="panel-row"><span>Create</span><strong>Validated by C++ core</strong></div>
+          <div class="panel-row"><span>Ownership</span><strong>Assigned to creator</strong></div>
+          <div class="panel-row"><span>Access</span><strong>Enforced on the server</strong></div>
+          <div class="panel-row"><span>Audit</span><strong>Created &amp; updated dates</strong></div>
+          <div class="panel-row"><span>Public view</span><strong>Name + roll only</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta-band">
+        <div>
+          <h2>Ready to manage student records properly?</h2>
+          <p>Sign in to your teacher or administrator workspace, or browse the public directory first.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="/login.html">Go to login</a>
+          <a class="btn btn-outline" href="/students.html">View directory</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text"><span data-institution>Student Management System</span><small>STUDENT PORTAL</small></span></a>
+        <p class="small muted mt-16">A secure, responsive student records platform built on a proven C++ foundation.</p>
+      </div>
+      <div><h4>Platform</h4><ul><li><a href="/features.html">Features</a></li><li><a href="/about.html">About</a></li><li><a href="/students.html">Directory</a></li></ul></div>
+      <div><h4>Access</h4><ul><li><a href="/login.html">Teacher login</a></li><li><a href="/login.html">Admin login</a></li><li><a href="/contact.html">Contact support</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><span class="small" data-contact-email>admissions@northstar.example</span></li><li><a href="/contact.html">Send a message</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-year></span> <span data-institution>Student Management System</span>. All rights reserved.</span><span>Privacy-first by design</span></div>
+  </footer>
+  <script type="module" src="/js/public.js"></script>
+</body>
+</html>

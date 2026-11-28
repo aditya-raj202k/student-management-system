@@ -1,0 +1,28 @@
+{
+  "name": "student-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Student Management System with a preserved C++ core, Express API, Supabase-ready PostgreSQL schema and a responsive vanilla-JS frontend.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "setup": "npm install && npm run cpp:build && npm run db:init",
+    "db:init": "node scripts/init-demo-db.js",
+    "cpp:build": "bash cpp/compile.sh",
+    "cpp:original": "bash cpp/compile-original.sh",
+    "test": "npm run cpp:build && node --test tests/*.test.js",
+    "test:api": "npm run cpp:build && node --test tests/api.test.js",
+    "test:frontend": "npm run cpp:build && node --test tests/frontend.test.js",
+    "test:cpp": "npm run cpp:build && node --test tests/cpp.test.js",
+    "test:integration": "npm run cpp:build && node --test tests/integration.test.js",
+    "check": "node --check server/app.js && node --check server/index.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "express": "^4.21.2"
+  }
+}

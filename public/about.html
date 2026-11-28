@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about the Student Management System project, its C++ foundation and its design principles.">
+  <title>About — Student Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text">Student Management System<small>STUDENT PORTAL</small></span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/index.html">Home</a><a href="/about.html">About</a><a href="/features.html">Features</a>
+        <a href="/students.html">Student Directory</a><a href="/contact.html">Contact</a>
+        <a class="btn btn-navy nav-cta" href="/login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head"><div class="container"><span class="eyebrow">About the project</span><h1>Proven logic, thoughtfully rebuilt</h1><p>This platform extends an original C++ student management program into a complete web application while keeping its core rules intact.</p></div></div>
+
+    <section class="section">
+      <div class="container split">
+        <div>
+          <h2>Where it started</h2>
+          <p class="lead">The original program was a console application that stored pipe-delimited student records in a text file. It could add, display, search, modify and delete students, with validation for email addresses, roll numbers and 10-digit contact numbers.</p>
+          <p>Those rules still matter. Instead of discarding them, the web application compiles the original validation functions into a small C++ executable that the Node.js backend calls before any student record is written or changed.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Preserved by design</span>
+          <h3 class="mt-16">Original source, untouched</h3>
+          <p>The original <code>student.cpp</code>, <code>studenta.cpp</code> and <code>studentRecord.txt</code> remain in the project root. A verified backup lives in <code>backup/original-cpp/</code>. The bridge includes the original file unchanged, renaming only its <code>main</code> function.</p>
+          <ul class="feature-list">
+            <li>Email validation from the original regular expression</li>
+            <li>Roll-number validation from the original rules</li>
+            <li>Contact-number validation from the original range check</li>
+            <li>Sample records imported into the demo database</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center"><span class="eyebrow">How we work</span><h2>Principles behind the build</h2></div>
+        <div class="grid grid-3">
+          <div class="card"><div class="card-icon">1</div><h3>Privacy first</h3><p>Public pages deliberately expose only a name and roll number. Personal fields require an authenticated, authorised session.</p></div>
+          <div class="card"><div class="card-icon">2</div><h3>Server-side truth</h3><p>Roles and permissions come from the database on every request. Buttons are conveniences, not security boundaries.</p></div>
+          <div class="card"><div class="card-icon">3</div><h3>Responsive clarity</h3><p>Clean cards, readable tables and accessible forms work on phones, tablets and desktops.</p></div>
+          <div class="card"><div class="card-icon">4</div><h3>Auditable records</h3><p>Every student stores creator and timestamp information, and every change is validated consistently.</p></div>
+          <div class="card"><div class="card-icon">5</div><h3>Reproducible setup</h3><p>SQL migrations, environment templates and build scripts make the project straightforward to run and deploy.</p></div>
+          <div class="card"><div class="card-icon">6</div><h3>Tested behaviour</h3><p>API, frontend, C++ and integration tests exercise real flows instead of only checking that files exist.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta-band"><div><h2>See the system in action</h2><p>Browse the privacy-safe directory or open the role-based login page.</p></div><div class="cta-actions"><a class="btn btn-primary" href="/students.html">Student directory</a><a class="btn btn-outline" href="/features.html">Features</a></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text"><span data-institution>Student Management System</span><small>STUDENT PORTAL</small></span></a><p class="small muted mt-16">A secure, responsive student records platform built on a proven C++ foundation.</p></div>
+      <div><h4>Platform</h4><ul><li><a href="/features.html">Features</a></li><li><a href="/about.html">About</a></li><li><a href="/students.html">Directory</a></li></ul></div>
+      <div><h4>Access</h4><ul><li><a href="/login.html">Teacher login</a></li><li><a href="/login.html">Admin login</a></li><li><a href="/contact.html">Contact support</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><span class="small" data-contact-email>admissions@northstar.example</span></li><li><a href="/contact.html">Send a message</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-year></span> <span data-institution>Student Management System</span>. All rights reserved.</span><span>Privacy-first by design</span></div>
+  </footer>
+  <script type="module" src="/js/public.js"></script>
+</body>
+</html>

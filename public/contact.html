@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact the Student Management System team.">
+  <title>Contact — Student Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text">Student Management System<small>STUDENT PORTAL</small></span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/index.html">Home</a><a href="/about.html">About</a><a href="/features.html">Features</a>
+        <a href="/students.html">Student Directory</a><a href="/contact.html">Contact</a>
+        <a class="btn btn-navy nav-cta" href="/login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head"><div class="container"><span class="eyebrow">Get in touch</span><h1>Contact us</h1><p>Questions about access, records or the platform? Send a message and it will appear in the administrator inbox.</p></div></div>
+
+    <section class="section">
+      <div class="container grid grid-2">
+        <div class="card">
+          <h2>Send a message</h2>
+          <form id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="contact-name">Your name <span class="req">*</span></label><input id="contact-name" name="name" autocomplete="name" required><span class="field-error"></span></div>
+              <div class="field"><label for="contact-email">Email address <span class="req">*</span></label><input id="contact-email" name="email" type="email" autocomplete="email" required><span class="field-error"></span></div>
+              <div class="field full"><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" maxlength="120"><span class="field-error"></span></div>
+              <div class="field full"><label for="contact-message">Message <span class="req">*</span></label><textarea id="contact-message" name="message" required minlength="10" maxlength="2000"></textarea><span class="field-error"></span></div>
+            </div>
+            <div id="contact-error" class="error-box hidden" role="alert"></div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">Send message</button></div>
+          </form>
+        </div>
+        <div>
+          <div class="card mb-16"><span class="eyebrow">Direct contact</span><h3 class="mt-16">Reach the office</h3><p class="muted">Email: <strong data-contact-email>admissions@northstar.example</strong></p><p class="muted small">Messages are stored securely and reviewed by an administrator.</p></div>
+          <div class="card"><span class="eyebrow">Access help</span><h3 class="mt-16">Teacher or admin login</h3><p>Teachers need their password and teacher code. Administrators sign in with their account password.</p><a class="btn btn-outline" href="/login.html">Open login page</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text"><span data-institution>Student Management System</span><small>STUDENT PORTAL</small></span></a><p class="small muted mt-16">A secure, responsive student records platform built on a proven C++ foundation.</p></div>
+      <div><h4>Platform</h4><ul><li><a href="/features.html">Features</a></li><li><a href="/about.html">About</a></li><li><a href="/students.html">Directory</a></li></ul></div>
+      <div><h4>Access</h4><ul><li><a href="/login.html">Teacher login</a></li><li><a href="/login.html">Admin login</a></li><li><a href="/contact.html">Contact support</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><span class="small" data-contact-email>admissions@northstar.example</span></li><li><a href="/contact.html">Send a message</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-year></span> <span data-institution>Student Management System</span>. All rights reserved.</span><span>Privacy-first by design</span></div>
+  </footer>
+  <script type="module" src="/js/public.js"></script>
+</body>
+</html>

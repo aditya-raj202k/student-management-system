@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Administrator dashboard for full student and teacher management.">
+  <title>Admin Dashboard — Student Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-role="admin">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text">Student Management System<small>ADMIN WORKSPACE</small></span></a>
+      <nav class="site-nav" aria-label="Quick links"><a href="/index.html">Public site</a><a href="/students.html">Directory</a></nav>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <nav aria-label="Admin dashboard navigation">
+        <div class="sidebar-group">
+          <div class="sidebar-label">System</div>
+          <a href="#overview" class="active"><span class="sidebar-icon">▤</span> Overview</a>
+          <a href="#statistics"><span class="sidebar-icon">◎</span> Statistics</a>
+          <a href="#messages"><span class="sidebar-icon">✉</span> Messages</a>
+          <a href="#settings"><span class="sidebar-icon">⚙</span> Settings</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-label">Students</div>
+          <a href="#students"><span class="sidebar-icon">◉</span> Student List</a>
+          <a href="#add-student"><span class="sidebar-icon">＋</span> Add Student</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-label">Teachers</div>
+          <a href="#teachers"><span class="sidebar-icon">♙</span> Teacher Management</a>
+          <a href="#add-teacher"><span class="sidebar-icon">＋</span> Add Teacher</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-label">Account</div>
+          <a href="#profile"><span class="sidebar-icon">✓</span> Profile</a>
+          <a href="#logout" data-logout><span class="sidebar-icon">↗</span> Logout</a>
+        </div>
+      </nav>
+      <div class="sidebar-user"><strong id="sidebar-name">Administrator</strong><small id="sidebar-email">—</small></div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-top"><div><h1 id="page-title">System overview</h1><p id="page-subtitle">Complete control of students, teachers and settings.</p></div><span class="pill pill-green" id="scope-pill">Full access</span></div>
+      <div id="dashboard-error" class="error-box hidden" role="alert"></div>
+      <div id="dashboard-loading" class="state"><div class="spinner"></div><strong>Preparing your dashboard…</strong></div>
+
+      <section class="dashboard-section active" data-section="overview">
+        <div class="dashboard-cards" id="overview-stats"></div>
+        <div class="grid grid-2">
+          <div class="dashboard-panel"><h2>Recent students</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Student</th><th>Roll</th><th>Course</th><th>Marks</th></tr></thead><tbody id="overview-recent"></tbody></table></div></div>
+          <div class="dashboard-panel"><h2>Course distribution</h2><div id="overview-courses"></div></div>
+        </div>
+      </section>
+
+      <section class="dashboard-section" data-section="statistics">
+        <div class="dashboard-panel"><h2>Student statistics</h2><div class="dashboard-cards" id="stats-cards"></div><h3>Course distribution</h3><div id="stats-courses"></div></div>
+      </section>
+
+      <section class="dashboard-section" data-section="students">
+        <div class="dashboard-panel">
+          <div class="dashboard-top"><div><h2>All students</h2><p>Search, filter, sort and manage every student record.</p></div><a class="btn btn-primary" href="#add-student">Add student</a></div>
+          <form class="toolbar" id="student-filters" role="search">
+            <div class="field search-field"><label for="student-q">Search</label><input id="student-q" name="q" type="search" placeholder="Name, roll, course, email…"></div>
+            <div class="field"><label for="student-course">Course</label><select id="student-course" name="course"><option value="">All courses</option></select></div>
+            <div class="field"><label for="student-branch">Branch</label><select id="student-branch" name="branch"><option value="">All branches</option></select></div>
+            <div class="field"><label for="student-semester">Semester</label><select id="student-semester" name="semester"><option value="">All semesters</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+            <div class="field"><label for="student-sort">Sort by</label><select id="student-sort" name="sort"><option value="created_at">Newest</option><option value="name">Name</option><option value="roll_number">Roll number</option><option value="course">Course</option><option value="marks">Marks</option></select></div>
+            <div class="field"><label for="student-dir">Order</label><select id="student-dir" name="dir"><option value="desc">Descending</option><option value="asc">Ascending</option></select></div>
+            <button class="btn btn-primary" type="submit">Apply</button>
+            <button class="btn btn-outline" type="button" id="student-reset">Reset</button>
+          </form>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr>
+                <th data-sort="name" class="sortable">Student</th><th data-sort="roll_number" class="sortable">Roll number</th>
+                <th data-sort="course" class="sortable">Course</th><th>Added by</th><th data-sort="marks" class="sortable">Marks</th><th>Actions</th>
+              </tr></thead>
+              <tbody id="students-body"><tr><td colspan="6" class="muted">No data loaded.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pagination"><span id="students-summary">—</span><div class="pagination-controls"><button class="btn btn-outline btn-small" id="students-prev" type="button">← Previous</button><span id="students-page">Page 1</span><button class="btn btn-outline btn-small" id="students-next" type="button">Next →</button></div></div>
+        </div>
+      </section>
+
+      <section class="dashboard-section" data-section="add-student">
+        <div class="dashboard-panel">
+          <div class="dashboard-top"><div><h2 id="student-form-title">Add a new student</h2><p>Fields marked <span class="req">*</span> are required. Roll numbers must be unique.</p></div></div>
+          <form id="student-form" novalidate>
+            <input type="hidden" name="id" id="student-id">
+            <div class="form-grid">
+              <div class="field"><label for="s-name">Full name <span class="req">*</span></label><input id="s-name" name="name" required><span class="field-error"></span></div>
+              <div class="field"><label for="s-roll">Roll number <span class="req">*</span></label><input id="s-roll" name="roll_number" required><span class="field-error"></span></div>
+              <div class="field"><label for="s-course">Course <span class="req">*</span></label><input id="s-course" name="course" required list="course-options"><span class="field-error"></span></div>
+              <div class="field"><label for="s-branch">Branch</label><input id="s-branch" name="branch" list="branch-options"><span class="field-error"></span></div>
+              <div class="field"><label for="s-semester">Semester</label><select id="s-semester" name="semester"><option value="">Select…</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select><span class="field-error"></span></div>
+              <div class="field"><label for="s-email">Email <span class="req">*</span></label><input id="s-email" name="email" type="email" required><span class="field-error"></span></div>
+              <div class="field"><label for="s-contact">Contact number <span class="req">*</span></label><input id="s-contact" name="contact_number" inputmode="numeric" required><span class="field-error"></span></div>
+              <div class="field"><label for="s-marks">Marks <span class="req">*</span></label><input id="s-marks" name="marks" type="number" step="0.01" required><span class="hint" id="marks-hint"></span><span class="field-error"></span></div>
+              <div class="field"><label for="s-percentage">Percentage</label><input id="s-percentage" name="percentage" type="number" step="0.01" readonly><span class="hint">Calculated from marks and the configured maximum.</span><span class="field-error"></span></div>
+              <div class="field"><label for="s-dob">Date of birth</label><input id="s-dob" name="date_of_birth" type="date"><span class="field-error"></span></div>
+              <div class="field"><label for="s-gender">Gender</label><select id="s-gender" name="gender"><option value="">Prefer not to say</option><option>Male</option><option>Female</option><option>Other</option></select><span class="field-error"></span></div>
+              <div class="field"><label for="s-year">Admission year</label><input id="s-year" name="admission_year" type="number" min="1900" max="2100"><span class="field-error"></span></div>
+              <div class="field"><label for="s-photo">Profile photo URL</label><input id="s-photo" name="photo_url" type="url" placeholder="https://…"><span class="field-error"></span></div>
+              <div class="field full"><label for="s-address">Address <span class="req">*</span></label><textarea id="s-address" name="address" required></textarea><span class="field-error"></span></div>
+            </div>
+            <datalist id="course-options"></datalist><datalist id="branch-options"></datalist>
+            <div class="form-actions"><button class="btn btn-primary" type="submit" id="student-submit">Save student</button><button class="btn btn-outline" type="button" id="student-cancel">Clear form</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="dashboard-section" data-section="teachers">
+        <div class="dashboard-panel">
+          <div class="dashboard-top"><div><h2>Teacher management</h2><p>Create accounts, manage permissions, reset codes and control access.</p></div><a class="btn btn-primary" href="#add-teacher">Add teacher</a></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Teacher</th><th>Email</th><th>Code hint</th><th>Status</th><th>Permissions</th><th>Actions</th></tr></thead>
+              <tbody id="teachers-body"><tr><td colspan="6" class="muted">No data loaded.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section" data-section="add-teacher">
+        <div class="dashboard-panel">
+          <div class="dashboard-top"><div><h2 id="teacher-form-title">Add a teacher</h2><p>A secure teacher code is generated automatically after creation.</p></div></div>
+          <form id="teacher-form" novalidate>
+            <input type="hidden" name="id" id="teacher-id">
+            <div class="form-grid">
+              <div class="field"><label for="t-name">Full name <span class="req">*</span></label><input id="t-name" name="full_name" required><span class="field-error"></span></div>
+              <div class="field"><label for="t-email">Email <span class="req">*</span></label><input id="t-email" name="email" type="email" required><span class="field-error"></span></div>
+              <div class="field"><label for="t-password">Password <span class="req">*</span></label><input id="t-password" name="password" type="password" required minlength="8"><span class="hint">Leave blank when editing to keep the current password.</span><span class="field-error"></span></div>
+              <div class="field"><label for="t-status">Account status</label><select id="t-status" name="is_active"><option value="true">Active</option><option value="false">Inactive</option></select><span class="field-error"></span></div>
+              <div class="field full"><label>Permissions</label><label class="check-row"><input type="checkbox" name="viewAnyStudent"> Allow viewing all students</label><label class="check-row"><input type="checkbox" name="editAnyStudent"> Allow editing any student</label><label class="check-row"><input type="checkbox" name="deleteAnyStudent"> Allow deleting any student</label><span class="field-error"></span></div>
+            </div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit" id="teacher-submit">Create teacher</button><button class="btn btn-outline" type="button" id="teacher-cancel">Clear form</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="dashboard-section" data-section="messages">
+        <div class="dashboard-panel"><h2>Contact messages</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>From</th><th>Subject</th><th>Message</th><th>Received</th><th>Actions</th></tr></thead><tbody id="messages-body"><tr><td colspan="5" class="muted">No data loaded.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="dashboard-section" data-section="settings">
+        <div class="dashboard-panel">
+          <h2>System settings</h2>
+          <p class="muted">These values are used by the public site and by student validation.</p>
+          <form id="settings-form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="setting-institution">Institution name</label><input id="setting-institution" name="institution_name"><span class="field-error"></span></div>
+              <div class="field"><label for="setting-email">Contact email</label><input id="setting-email" name="contact_email" type="email"><span class="field-error"></span></div>
+              <div class="field"><label for="setting-min">Minimum marks</label><input id="setting-min" name="mark_min" type="number"><span class="field-error"></span></div>
+              <div class="field"><label for="setting-max">Maximum marks</label><input id="setting-max" name="mark_max" type="number"><span class="field-error"></span></div>
+              <div class="field"><label for="setting-page">Rows per page</label><input id="setting-page" name="page_size" type="number" min="1" max="100"><span class="field-error"></span></div>
+            </div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">Save settings</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="dashboard-section" data-section="profile">
+        <div class="dashboard-panel"><h2>Administrator profile</h2><div class="detail-grid" id="profile-details"></div></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

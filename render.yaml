@@ -1,0 +1,27 @@
+# Render Blueprint — run in the project root.
+# Secrets are filled in the Render dashboard; nothing sensitive lives here.
+services:
+  - type: web
+    name: student-management-system
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DB_MODE
+        value: supabase
+      - key: CPP_BRIDGE_PATH
+        value: /app/cpp/build/student_validator
+      - key: APP_URL
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Public student directory showing student names and roll numbers only.">
+  <title>Student Directory — Student Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text">Student Management System<small>STUDENT PORTAL</small></span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/index.html">Home</a><a href="/about.html">About</a><a href="/features.html">Features</a>
+        <a href="/students.html">Student Directory</a><a href="/contact.html">Contact</a>
+        <a class="btn btn-navy nav-cta" href="/login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head"><div class="container"><span class="eyebrow">Public directory</span><h1>Student directory</h1><p>A privacy-safe list of enrolled students. Only names and roll numbers are shown here.</p></div></div>
+
+    <section class="section">
+      <div class="container">
+        <form class="toolbar" id="directory-filters" role="search">
+          <div class="field search-field"><label for="directory-q">Search by name or roll number</label><input id="directory-q" name="q" type="search" placeholder="e.g. mithun or 467" autocomplete="off"></div>
+          <div class="field"><label for="directory-sort">Sort by</label><select id="directory-sort" name="sort"><option value="name">Name</option><option value="roll_number">Roll number</option></select></div>
+          <div class="field"><label for="directory-dir">Order</label><select id="directory-dir" name="dir"><option value="asc">Ascending</option><option value="desc">Descending</option></select></div>
+          <button class="btn btn-primary" type="submit">Search</button>
+          <button class="btn btn-outline" type="button" id="directory-reset">Reset</button>
+        </form>
+
+        <div id="directory-error" class="error-box hidden" role="alert"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Student Name</th><th scope="col">Roll Number</th></tr></thead>
+            <tbody id="directory-body"><tr><td colspan="2"><div class="state"><div class="spinner"></div><strong>Loading directory…</strong></div></td></tr></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="directory-summary">Loading…</span>
+          <div class="pagination-controls">
+            <button class="btn btn-outline btn-small" id="directory-prev" type="button">← Previous</button>
+            <span id="directory-page">Page 1</span>
+            <button class="btn btn-outline btn-small" id="directory-next" type="button">Next →</button>
+          </div>
+        </div>
+        <p class="small muted mt-24">Need full student records? Authorised teachers and administrators can <a href="/login.html">sign in</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand" href="/index.html"><span class="brand-mark">S</span><span class="brand-text"><span data-institution>Student Management System</span><small>STUDENT PORTAL</small></span></a><p class="small muted mt-16">A secure, responsive student records platform built on a proven C++ foundation.</p></div>
+      <div><h4>Platform</h4><ul><li><a href="/features.html">Features</a></li><li><a href="/about.html">About</a></li><li><a href="/students.html">Directory</a></li></ul></div>
+      <div><h4>Access</h4><ul><li><a href="/login.html">Teacher login</a></li><li><a href="/login.html">Admin login</a></li><li><a href="/contact.html">Contact support</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><span class="small" data-contact-email>admissions@northstar.example</span></li><li><a href="/contact.html">Send a message</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-year></span> <span data-institution>Student Management System</span>. All rights reserved.</span><span>Privacy-first by design</span></div>
+  </footer>
+  <script type="module" src="/js/public.js"></script>
+</body>
+</html>

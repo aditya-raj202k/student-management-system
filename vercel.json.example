@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "comment": "Optional: deploy only the static frontend at Vercel. Copy to vercel.json and replace the backend hostname. The Express API and C++ bridge must run on Render (or another Node host).",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://YOUR_BACKEND.onrender.com/api/$1"
+    }
+  ]
+}
