@@ -1,0 +1,27 @@
+name: Keep Render site awake
+
+# Render's free web service sleeps after inactivity. A request every 10 minutes
+# keeps the API and C++ validator warm, so visitors never hit a cold start.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping health endpoint
+        run: |
+          URL="https://student-management-system-02g0.onrender.com/api/health"
+          for attempt in 1 2 3; do
+            if curl --fail --silent --show-error --max-time 30 "$URL"; then
+              echo "Site is awake"
+              exit 0
+            fi
+            echo "Attempt $attempt failed; retrying"
+            sleep 10
+          done
+          echo "Site did not respond"
+          exit 1
