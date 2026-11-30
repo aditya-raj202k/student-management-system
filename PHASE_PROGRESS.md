@@ -74,6 +74,7 @@ Status: **all 12 phases implemented and tested locally**. No Git push or deploym
 - `.gitignore` excludes `.env`, dependencies, databases and build artefacts.
 - Pushed to `https://github.com/aditya-raj202k/student-management-system` on branch `main`.
 - Live on Render (free Node runtime, demo mode): `https://student-management-system-02g0.onrender.com`.
+- GitHub Actions keep-alive workflow pings the site every 10 minutes so the free Render service stays awake.
 - Daily uptime checks scheduled for 30 days at 09:00 Asia/Kolkata.
 
 ## Demo credentials

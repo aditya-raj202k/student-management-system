@@ -218,7 +218,8 @@ The application is deployed on Render at:
 - Runtime: free Node plan; build compiles the C++ bridge, start seeds the demo SQLite database.
 - Mode: `demo` (seeded sample records). Data can reset on redeploy because the free plan has no persistent disk.
 - Auto-deploy is enabled from `main` on GitHub.
-- A daily uptime check runs at 09:00 Asia/Kolkata for 30 days and reports failures.
+- `.github/workflows/keepalive.yml` pings `/api/health` every 10 minutes via GitHub Actions so the free service stays awake (verified successful on first run).
+- A separate daily uptime check runs at 09:00 Asia/Kolkata for 30 days and reports failures.
 
 > Render's free plan puts services to sleep after inactivity. The first request after a quiet period can take up to about a minute; subsequent requests are fast.
 
