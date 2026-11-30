@@ -132,6 +132,7 @@ test('Frontend: pages, navigation, accessibility and privacy', async (t) => {
     const code = read('js/dashboard.js');
     assert.ok(code.includes("const myCode = $('#my-code');"), 'dashboard JS must look up the code box safely');
     assert.ok(code.includes('if (myCode)'), 'dashboard JS must guard the teacher-only code box');
+    assert.ok(admin.includes('/js/dashboard.js?v=2') && teacher.includes('/js/dashboard.js?v=2'), 'dashboards must load the fixed JS, not a cached copy');
   });
 
   await t.test('student forms upload a photo/PDF and details preview it on the right', () => {
