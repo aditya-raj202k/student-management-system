@@ -10,8 +10,9 @@ A complete, responsive full-stack student records application built around the *
 | --- | --- |
 | Public website | Home, About, Features, Student Directory, Contact, Login |
 | Public directory | Shows **only** student name and roll number |
-| Teacher dashboard | Overview, students added by the teacher, add/search/edit/delete, profile, teacher code, logout |
-| Admin dashboard | Full student/teacher CRUD, permissions, teacher codes, activation, statistics, messages, settings |
+| Teacher dashboard | Overview, students added by the teacher, add/search/edit/delete, photo/PDF upload, profile, teacher code, logout |
+| Admin dashboard | Full student/teacher CRUD, permissions, teacher codes, activation, statistics, messages, settings, photo/PDF upload |
+| Photo/PDF upload | Teachers/admins upload a JPG, PNG, WebP, GIF or PDF per student; the detail view previews it on the right |
 | Authentication | Password login + signed httpOnly session; teacher login additionally requires a teacher code |
 | Database | Supabase/PostgreSQL schema with RLS; local SQLite demo mode when credentials are absent |
 | C++ integration | Compiled bridge reuses the original `student.cpp` validators on every student write |
@@ -67,6 +68,10 @@ Open <http://localhost:4000>.
 
 The demo database (`data/demo.db`) is seeded from the original `studentRecord.txt`. The original file contains a duplicate roll number; the first occurrence is imported so the database can enforce uniqueness.
 
+### Student photo / PDF upload
+
+The old **Profile photo URL** field has been replaced by a file input in both dashboards. Teachers and admins can attach a JPG, PNG, WebP, GIF or PDF (max **2 MB**) while adding or editing a student. The file is stored inside the application database (`student_uploads`), never in a public folder. Opening **View** on a student shows the current image or PDF in a right-hand preview panel. Uploads are private: only the teacher who added the student, an admin, or a teacher explicitly granted `viewAnyStudent` can load the file. Choosing a new file replaces the old one; deleting the student removes the upload.
+
 Demo mode is for local development only. Set a real `SESSION_SECRET` before exposing the app.
 
 ---
@@ -92,7 +97,7 @@ Demo mode is for local development only. Set a real `SESSION_SECRET` before expo
 ## 5. Supabase / PostgreSQL setup
 
 1. Create a Supabase project.
-2. Run `supabase/schema.sql` in the SQL Editor.
+2. Run `supabase/schema.sql` in the SQL Editor. If you already had the schema installed, re-run it — it adds the `student_uploads` table, trigger, RLS policies and grants without changing existing student data.
 3. Run `supabase/seed.sql`.
 4. In **Authentication → Users**, create the administrator account (email + password).
 5. Run this in the SQL Editor:
@@ -123,6 +128,7 @@ Teacher accounts are then created from the Admin Dashboard. The backend creates 
 
 - `profiles` — role, name, email, active state, permissions, teacher-code hash/encryption, timestamps.
 - `students` — all academic/contact fields, unique roll number, created-by tracking, timestamps.
+- `student_uploads` — one private image/PDF per student, with MIME type, size, uploader and timestamps.
 - `settings` — institution name, contact email, mark range, page size.
 - `contact_messages` — public contact form submissions.
 - `public_students` — view exposing only `name` and `roll_number`.
@@ -158,8 +164,11 @@ See `.env.example`. Important values:
 | POST | `/api/auth/login` | Public | Email/password (+ teacher code) |
 | GET | `/api/auth/me` | Authenticated | Current profile |
 | POST | `/api/auth/logout` | Public | Clear session |
-| GET/POST | `/api/students` | Teacher/Admin | List/create students |
-| GET/PUT/DELETE | `/api/students/:id` | Teacher/Admin | Details/update/delete with ownership checks |
+| GET/POST | `/api/students` | Teacher/Admin | List/create students (POST accepts `multipart/form-data` with an optional `photo_file`) |
+| GET/PUT/DELETE | `/api/students/:id` | Teacher/Admin | Details/update/delete with ownership checks (PUT accepts an optional `photo_file`) |
+| GET | `/api/students/:id/upload/info` | Teacher/Admin | Upload metadata for the detail view |
+| GET | `/api/students/:id/upload` | Teacher/Admin | Stream the private image/PDF with `no-store` headers |
+| POST/DELETE | `/api/students/:id/upload` | Teacher/Admin | Upload/replace or remove the image/PDF |
 | GET | `/api/students/stats` | Teacher/Admin | Scoped statistics |
 | GET | `/api/students/options` | Teacher/Admin | Filter options |
 | GET/POST | `/api/teachers` | Admin | Teacher list/create |
@@ -185,6 +194,7 @@ All errors use a consistent shape: `{ "ok": false, "error": { "code", "message",
 - Login, contact and code-reset endpoints are rate limited.
 - SQL injection is prevented through parameterised queries / Supabase query builders; sort columns are allow-listed.
 - Public directory uses an explicit field allow-list.
+- Uploads are parsed in memory, limited to 2 MB, and accepted only when magic bytes match JPG/PNG/WebP/GIF/PDF; SVG, HTML and script-bearing types are rejected. Filenames are sanitised and downloads are private, `no-store`, `nosniff` and ownership-checked.
 - Basic security headers and CSP are set by the server.
 
 ---
@@ -195,10 +205,10 @@ All errors use a consistent shape: `{ "ok": false, "error": { "code", "message",
 npm test
 ```
 
-Latest run: **31 tests passed, 0 failed**.
+Latest run: **33 tests passed, 0 failed**.
 
-- **API tests** — public privacy, login failures, teacher-code requirement, CRUD, duplicates, validation, search/filter/sort/pagination, teacher ownership, admin teacher management, code reset, activation, settings, messages, rate limiting.
-- **Frontend tests** — every page/asset over HTTP, all navigation links, directory privacy, dashboard sections/links, labels, no inline handlers/secrets, responsive CSS states, 404 behaviour.
+- **API tests** — public privacy, login failures, teacher-code requirement, CRUD, duplicates, validation, search/filter/sort/pagination, teacher ownership, private photo/PDF upload (type, size, privacy, ownership and create-with-file flows), admin teacher management, code reset, activation, settings, messages, rate limiting.
+- **Frontend tests** — every page/asset over HTTP, all navigation links, directory privacy, dashboard sections/links, file-upload fields and right-side preview markup, labels, no inline handlers/secrets, responsive CSS states, 404 behaviour.
 - **C++ tests** — original source hash preservation, bridge reuse of original functions, validator matrix, original program compilation and its add/search/modify/delete/file flows.
 - **Integration test** — a logging wrapper around the real C++ binary proves the backend actually invokes it, then verifies database persistence and public-directory privacy.
 
@@ -216,7 +226,7 @@ The application is deployed on Render at:
 
 - Render service ID: `srv-dc6h0h7f3r2c73a2ou90`
 - Runtime: free Node plan; build compiles the C++ bridge, start seeds the demo SQLite database.
-- Mode: `demo` (seeded sample records). Data can reset on redeploy because the free plan has no persistent disk.
+- Mode: `demo` (seeded sample records). Student records **and photo/PDF uploads** live in the local SQLite database, so both can reset on redeploy because the free plan has no persistent disk. Use Supabase mode for durable uploads.
 - Auto-deploy is enabled from `main` on GitHub.
 - `.github/workflows/keepalive.yml` pings `/api/health` every 10 minutes via GitHub Actions so the free service stays awake (verified successful on first run).
 - A separate daily uptime check runs at 09:00 Asia/Kolkata for 30 days and reports failures.

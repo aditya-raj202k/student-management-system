@@ -16,6 +16,15 @@ export function errorHandler(error, _req, res, _next) {
       error: { code: 'invalid_json', message: 'Request body must be valid JSON.' },
     });
   }
+  if (error?.name === 'MulterError') {
+    const message = error.code === 'LIMIT_FILE_SIZE'
+      ? 'The upload must be 2 MB or smaller.'
+      : 'The upload could not be processed.';
+    return res.status(400).json({
+      ok: false,
+      error: { code: 'upload_invalid', message, details: { photo_file: message } },
+    });
+  }
   const status = error instanceof HttpError ? error.status : 500;
   const code = error instanceof HttpError ? error.code : 'server_error';
   const message =

@@ -124,6 +124,25 @@ test('Frontend: pages, navigation, accessibility and privacy', async (t) => {
     }
   });
 
+  await t.test('student forms upload a photo/PDF and details preview it on the right', () => {
+    for (const file of ['dashboard/teacher.html', 'dashboard/admin.html']) {
+      const html = read(file);
+      assert.ok(html.includes('name="photo_file"'), `${file} needs a file upload`);
+      assert.ok(html.includes('type="file"'), `${file} file input must accept files`);
+      assert.ok(html.includes('accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"'));
+      assert.ok(!html.includes('name="photo_url"'), `${file} should not use a URL field`);
+    }
+    const code = read('js/dashboard.js');
+    assert.ok(code.includes('renderUploadPreview'));
+    assert.ok(code.includes('/upload/info'));
+    assert.ok(code.includes('student-detail-layout'));
+    assert.ok(code.includes('class="preview-image"'));
+    assert.ok(code.includes('class="preview-pdf"'));
+    const css = read('css/styles.css');
+    assert.ok(css.includes('.student-detail-layout'));
+    assert.ok(css.includes('.detail-preview'));
+  });
+
   await t.test('forms and inputs have accessible labels', () => {
     for (const file of [...pages.slice(0, 6), ...pages.slice(6)]) {
       const html = read(file);

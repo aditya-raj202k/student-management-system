@@ -42,6 +42,35 @@ async function request(path, { method = 'GET', body, cookie, headers = {} } = {}
   };
 }
 
+async function uploadRequest(path, {
+  method = 'POST', fields = {}, bytes, fileName = 'student.pdf',
+  contentType = 'application/pdf', cookie,
+} = {}) {
+  const form = new FormData();
+  for (const [key, value] of Object.entries(fields)) form.append(key, String(value));
+  if (bytes) form.append('photo_file', new Blob([bytes], { type: contentType }), fileName);
+  const response = await fetch(`${base}${path}`, {
+    method,
+    headers: { Accept: 'application/json', ...(cookie ? { Cookie: cookie } : {}) },
+    body: form,
+  });
+  const text = await response.text();
+  let json = null;
+  try { json = JSON.parse(text); } catch { /* non-JSON response */ }
+  return { status: response.status, json, text };
+}
+
+async function fetchUpload(path, cookie) {
+  const response = await fetch(`${base}${path}`, {
+    headers: { Accept: 'application/pdf,image/*', ...(cookie ? { Cookie: cookie } : {}) },
+  });
+  return {
+    status: response.status,
+    contentType: response.headers.get('content-type'),
+    buffer: Buffer.from(await response.arrayBuffer()),
+  };
+}
+
 const stamp = Date.now().toString().slice(-7);
 const rollA = `API${stamp}A`;
 const rollB = `API${stamp}B`;
@@ -273,6 +302,70 @@ test('API: authentication, privacy, CRUD, permissions and validation', async (t)
       const denied = await request(path, { method, cookie: teacherCookie });
       assert.equal(denied.status, 403, `${method} ${path} should deny teachers`);
     }
+  });
+
+  await t.test('teacher and admin uploads are validated, private and scoped', async () => {
+    const pdf = Buffer.from('%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\ntrailer\n<<>>\n%%EOF\n');
+    const uploaded = await uploadRequest(`/api/students/${teacherStudent.id}/upload`, {
+      cookie: teacherCookie, bytes: pdf, fileName: 'Admission.pdf',
+    });
+    assert.equal(uploaded.status, 200, uploaded.text);
+    assert.equal(uploaded.json.upload.file_name, 'Admission.pdf');
+    assert.equal(uploaded.json.upload.content_type, 'application/pdf');
+    assert.equal(uploaded.json.upload.has_upload, true);
+
+    const info = await request(`/api/students/${teacherStudent.id}/upload/info`, { cookie: teacherCookie });
+    assert.equal(info.status, 200);
+    assert.equal(info.json.upload.has_upload, true);
+
+    const file = await fetchUpload(`/api/students/${teacherStudent.id}/upload`, teacherCookie);
+    assert.equal(file.status, 200);
+    assert.match(file.contentType, /application\/pdf/);
+    assert.ok(file.buffer.toString().startsWith('%PDF-1.4'));
+
+    const anonymous = await fetchUpload(`/api/students/${teacherStudent.id}/upload`);
+    assert.equal(anonymous.status, 401);
+    const otherTeacher = await uploadRequest(`/api/students/${studentA.id}/upload`, {
+      cookie: teacherCookie, bytes: pdf,
+    });
+    assert.equal(otherTeacher.status, 403);
+
+    const spoofed = await uploadRequest(`/api/students/${teacherStudent.id}/upload`, {
+      cookie: teacherCookie, bytes: Buffer.from('this is not a pdf'), fileName: 'fake.pdf',
+    });
+    assert.equal(spoofed.status, 400);
+    assert.ok(spoofed.json.error.details.photo_file);
+
+    const oversized = await uploadRequest(`/api/students/${teacherStudent.id}/upload`, {
+      cookie: teacherCookie,
+      bytes: Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(2 * 1024 * 1024, 0x41)]),
+      fileName: 'large.pdf',
+    });
+    assert.equal(oversized.status, 400);
+
+    const png = Buffer.from([
+      0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+      0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+    ]);
+    const rollUpload = `UPL${stamp}`;
+    const createdWithUpload = await uploadRequest('/api/students', {
+      cookie: adminCookie,
+      fields: { ...validStudent(rollUpload), email: `upload${stamp}@example.com` },
+      bytes: png,
+      fileName: 'Profile.png',
+      contentType: 'image/png',
+    });
+    assert.equal(createdWithUpload.status, 201, createdWithUpload.text);
+    assert.equal(createdWithUpload.json.upload.content_type, 'image/png');
+    const image = await fetchUpload(`/api/students/${createdWithUpload.json.student.id}/upload`, adminCookie);
+    assert.equal(image.status, 200);
+    assert.match(image.contentType, /image\/png/);
+    assert.equal(image.buffer.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+
+    const removed = await request(`/api/students/${createdWithUpload.json.student.id}`, {
+      method: 'DELETE', cookie: adminCookie,
+    });
+    assert.equal(removed.status, 200);
   });
 
   await t.test('admin teacher management works and codes are rotatable', async () => {

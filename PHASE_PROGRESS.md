@@ -62,11 +62,11 @@ Status: **all 12 phases implemented and tested locally**. No Git push or deploym
 - Security headers/CSP, parameterised queries, rate limiting.
 
 ## Phase 11 — Testing — COMPLETE
-- `tests/api.test.js`: public privacy, login, CRUD, validation, teacher ownership, admin teacher management, settings/messages and rate limiting.
-- `tests/frontend.test.js`: pages/assets over HTTP, links, privacy markup, dashboard sections, labels, no inline handlers/secrets, responsive CSS.
+- `tests/api.test.js`: public privacy, login, CRUD, validation, teacher ownership, private photo/PDF upload, admin teacher management, settings/messages and rate limiting.
+- `tests/frontend.test.js`: pages/assets over HTTP, links, privacy markup, dashboard sections, upload fields/right-side preview, labels, no inline handlers/secrets, responsive CSS.
 - `tests/cpp.test.js`: original file hashes, bridge reuse, validator matrix, original CLI add/search/modify/delete regression in a temp folder.
 - `tests/integration.test.js`: HTTP → API → logged C++ bridge → SQLite → public directory.
-- `npm test`: **31 passed, 0 failed** (C++ build + 4 suites).
+- `npm test`: **33 passed, 0 failed** (C++ build + 4 suites).
 
 ## Phase 12 — Documentation and deployment — COMPLETE
 - `README.md`: setup, demo credentials, Supabase setup, API reference, security notes, testing and deployment.
@@ -77,11 +77,18 @@ Status: **all 12 phases implemented and tested locally**. No Git push or deploym
 - GitHub Actions keep-alive workflow pings the site every 10 minutes so the free Render service stays awake.
 - Daily uptime checks scheduled for 30 days at 09:00 Asia/Kolkata.
 
+## Phase 13 — Student photo/PDF upload — COMPLETE
+- Replaced the Profile photo URL text field with a teacher/admin file upload (JPG, PNG, WebP, GIF or PDF, max 2 MB).
+- Magic-byte validation rejects spoofed files; filenames are sanitised; files are stored in a dedicated private `student_uploads` table (SQLite BLOB / Supabase base64), not a public folder.
+- `POST/PUT /api/students` accept an optional `photo_file`; dedicated upload, metadata, download and delete endpoints enforce the same server-side ownership/role checks.
+- Student detail view now shows the uploaded image or PDF in a right-side panel with file name/size and an open-file link.
+- Supabase schema adds the table, trigger, RLS policies and grants; existing Supabase projects must re-run `schema.sql`.
+
 ## Demo credentials
 - Admin: `admin@demo.local` / `Admin@12345`
 - Teacher: `teacher@demo.local` / `Teacher@123` / `TCH-DEMO-2026`
 
 ## Known limitations
-- The live deployment runs in demo mode because Supabase credentials were not provided. The schema, seed, adapter and RLS policies are complete, but a real Supabase project must be connected for persistent production data.
-- Render's free plan sleeps after inactivity; the first request after a quiet period may take up to about a minute.
+- The live deployment runs in demo mode because Supabase credentials were not provided. The schema, seed, adapter, RLS policies and upload storage are complete, but a real Supabase project must be connected for persistent production data; demo records and uploads can reset on redeploy.
+- Render's free plan sleeps after inactivity, but the GitHub Actions keep-alive pings every 10 minutes. Scheduled GitHub jobs can occasionally run late, so a rare cold start is still possible.
 - Browser automation is not installed; browser-level behaviour was verified through HTTP/static tests and manual cURL checks.

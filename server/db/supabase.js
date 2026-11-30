@@ -348,6 +348,78 @@ export class SupabaseDb {
     return { deleted: true };
   }
 
+  async saveStudentUpload(studentId, upload) {
+    const row = unwrap(
+      await this.client
+        .from('student_uploads')
+        .upsert({
+          student_id: studentId,
+          file_name: upload.fileName,
+          content_type: upload.contentType,
+          size: upload.size,
+          content_base64: upload.data.toString('base64'),
+          uploaded_by: upload.uploadedBy || null,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'student_id' })
+        .select('file_name, content_type, size, created_at, updated_at')
+        .single(),
+      'Unable to save the uploaded file',
+    );
+    return this.getStudentUploadMeta(studentId);
+  }
+
+  async getStudentUpload(studentId) {
+    const row = unwrap(
+      await this.client
+        .from('student_uploads')
+        .select('file_name, content_type, size, content_base64, uploaded_by, created_at, updated_at')
+        .eq('student_id', studentId)
+        .maybeSingle(),
+      'Unable to read the uploaded file',
+    );
+    if (!row) return null;
+    return {
+      fileName: row.file_name,
+      contentType: row.content_type,
+      size: Number(row.size),
+      data: Buffer.from(row.content_base64, 'base64'),
+      uploadedBy: row.uploaded_by,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    };
+  }
+
+  async getStudentUploadMeta(studentId) {
+    const row = unwrap(
+      await this.client
+        .from('student_uploads')
+        .select('file_name, content_type, size, created_at, updated_at')
+        .eq('student_id', studentId)
+        .maybeSingle(),
+      'Unable to read upload details',
+    );
+    if (!row) return { has_upload: false, file_name: null, content_type: null, size: 0 };
+    return {
+      has_upload: true,
+      file_name: row.file_name,
+      content_type: row.content_type,
+      size: Number(row.size),
+      created_at: row.created_at,
+      updated_at: row.updated_at,
+    };
+  }
+
+  async deleteStudentUpload(studentId) {
+    const result = await this.client
+      .from('student_uploads')
+      .delete()
+      .eq('student_id', studentId)
+      .select('student_id');
+    if (result.error) throw new Error(result.error.message);
+    if (!result.data?.length) throw notFound('No upload found for this student');
+    return { deleted: true };
+  }
+
   async stats(ownerId = null) {
     let query = this.client.from('students').select('marks, created_by');
     if (ownerId) query = query.eq('created_by', ownerId);

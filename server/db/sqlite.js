@@ -116,11 +116,23 @@ export class SqliteDb {
         is_read INTEGER NOT NULL DEFAULT 0
       );
 
+      CREATE TABLE IF NOT EXISTS student_uploads (
+        student_id TEXT PRIMARY KEY REFERENCES students(id) ON DELETE CASCADE,
+        file_name TEXT NOT NULL,
+        content_type TEXT NOT NULL,
+        size INTEGER NOT NULL,
+        data BLOB NOT NULL,
+        uploaded_by TEXT REFERENCES profiles(id) ON DELETE SET NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
       CREATE INDEX IF NOT EXISTS idx_students_created_by ON students(created_by);
       CREATE INDEX IF NOT EXISTS idx_students_roll ON students(roll_number);
       CREATE INDEX IF NOT EXISTS idx_students_name ON students(name);
       CREATE INDEX IF NOT EXISTS idx_students_course ON students(course);
       CREATE INDEX IF NOT EXISTS idx_profiles_role ON profiles(role);
+      CREATE INDEX IF NOT EXISTS idx_uploads_uploaded_by ON student_uploads(uploaded_by);
       CREATE INDEX IF NOT EXISTS idx_messages_created_at ON contact_messages(created_at);
     `);
   }
@@ -501,6 +513,71 @@ export class SqliteDb {
   async deleteStudent(id) {
     const result = this.db.prepare('DELETE FROM students WHERE id = ?').run(id);
     if (!result.changes) throw notFound('Student not found');
+    return { deleted: true };
+  }
+
+  async saveStudentUpload(studentId, upload) {
+    const timestamp = now();
+    this.db
+      .prepare(`
+        INSERT INTO student_uploads (
+          student_id, file_name, content_type, size, data, uploaded_by, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(student_id) DO UPDATE SET
+          file_name = excluded.file_name,
+          content_type = excluded.content_type,
+          size = excluded.size,
+          data = excluded.data,
+          uploaded_by = excluded.uploaded_by,
+          updated_at = excluded.updated_at
+      `)
+      .run(
+        studentId,
+        upload.fileName,
+        upload.contentType,
+        upload.size,
+        upload.data,
+        upload.uploadedBy || null,
+        timestamp,
+        timestamp,
+      );
+    return this.getStudentUploadMeta(studentId);
+  }
+
+  async getStudentUpload(studentId) {
+    const row = this.db
+      .prepare('SELECT * FROM student_uploads WHERE student_id = ?')
+      .get(studentId);
+    if (!row) return null;
+    return {
+      fileName: row.file_name,
+      contentType: row.content_type,
+      size: Number(row.size),
+      data: Buffer.from(row.data),
+      uploadedBy: row.uploaded_by,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    };
+  }
+
+  async getStudentUploadMeta(studentId) {
+    const row = this.db
+      .prepare('SELECT file_name, content_type, size, created_at, updated_at FROM student_uploads WHERE student_id = ?')
+      .get(studentId);
+    if (!row) return { has_upload: false, file_name: null, content_type: null, size: 0 };
+    return {
+      has_upload: true,
+      file_name: row.file_name,
+      content_type: row.content_type,
+      size: Number(row.size),
+      created_at: row.created_at,
+      updated_at: row.updated_at,
+    };
+  }
+
+  async deleteStudentUpload(studentId) {
+    const result = this.db.prepare('DELETE FROM student_uploads WHERE student_id = ?').run(studentId);
+    if (!result.changes) throw notFound('No upload found for this student');
     return { deleted: true };
   }
 

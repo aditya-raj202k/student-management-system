@@ -166,23 +166,63 @@ async function loadStudents() {
   $('#students-next').disabled = result.pagination.page >= result.pagination.pages;
 }
 
-function showStudentDetails(student) {
+function formatFileSize(bytes) {
+  const value = Number(bytes) || 0;
+  if (value < 1024) return `${value} B`;
+  if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
+  return `${(value / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** Renders the teacher-uploaded image/PDF in the right-hand panel of the detail view. */
+async function renderUploadPreview(student, root) {
+  const target = $('[data-upload-preview]', root);
+  if (!target) return;
+  try {
+    const { upload } = await api(`/api/students/${encodeURIComponent(student.id)}/upload/info`);
+    if (!upload?.has_upload) {
+      target.innerHTML = '<div class="preview-empty"><span class="preview-icon">▧</span><strong>No photo or PDF yet</strong><small>Upload one from the student form.</small></div>';
+      return;
+    }
+    const src = `/api/students/${encodeURIComponent(student.id)}/upload`;
+    const openButton = `<a class="btn btn-outline btn-small preview-open" href="${src}" target="_blank" rel="noopener">Open file</a>`;
+    const label = `<p class="preview-name">${escapeHtml(upload.file_name)} <span>· ${formatFileSize(upload.size)}</span></p>`;
+    if (String(upload.content_type).startsWith('image/')) {
+      target.innerHTML = `<img class="preview-image" src="${src}" alt="Uploaded photo for ${escapeHtml(student.name)}">${label}${openButton}`;
+    } else if (upload.content_type === 'application/pdf') {
+      target.innerHTML = `<iframe class="preview-pdf" src="${src}" title="Uploaded PDF for ${escapeHtml(student.name)}"></iframe>${label}${openButton}`;
+    } else {
+      target.innerHTML = `<div class="preview-empty"><strong>Preview unavailable</strong><small>Unsupported file type.</small></div>${label}${openButton}`;
+    }
+  } catch (error) {
+    target.innerHTML = `<div class="preview-empty"><strong>Preview unavailable</strong><small>${escapeHtml(error.message)}</small></div>`;
+  }
+}
+
+async function showStudentDetails(student) {
   const detail = (label, value) => `<div class="detail-item"><span>${label}</span><strong>${escapeHtml(value ?? '—')}</strong></div>`;
   const modal = openModal(`
     <div class="modal-head"><h2>${escapeHtml(student.name)}</h2><button class="modal-close" type="button" aria-label="Close">×</button></div>
-    <div class="detail-grid">
-      ${detail('Roll number', student.roll_number)}${detail('Course', student.course)}
-      ${detail('Branch', student.branch)}${detail('Semester', student.semester)}
-      ${detail('Email', student.email)}${detail('Contact', student.contact_number)}
-      ${detail('Date of birth', formatDate(student.date_of_birth))}${detail('Gender', student.gender)}
-      ${detail('Marks', student.marks)}${detail('Percentage', student.percentage != null ? `${student.percentage}%` : '—')}
-      ${detail('Admission year', student.admission_year)}${detail('Address', student.address)}
-      ${detail('Created by', state.profiles.get(student.created_by) || (student.created_by === user.id ? user.full_name : 'Administrator'))}
-      ${detail('Created', formatDate(student.created_at))}${detail('Updated', formatDate(student.updated_at))}
+    <div class="student-detail-layout">
+      <div class="detail-grid">
+        ${detail('Roll number', student.roll_number)}${detail('Course', student.course)}
+        ${detail('Branch', student.branch)}${detail('Semester', student.semester)}
+        ${detail('Email', student.email)}${detail('Contact', student.contact_number)}
+        ${detail('Date of birth', formatDate(student.date_of_birth))}${detail('Gender', student.gender)}
+        ${detail('Marks', student.marks)}${detail('Percentage', student.percentage != null ? `${student.percentage}%` : '—')}
+        ${detail('Admission year', student.admission_year)}${detail('Address', student.address)}
+        ${detail('Created by', state.profiles.get(student.created_by) || (student.created_by === user.id ? user.full_name : 'Administrator'))}
+        ${detail('Created', formatDate(student.created_at))}${detail('Updated', formatDate(student.updated_at))}
+      </div>
+      <aside class="detail-preview">
+        <h3>Photo / PDF</h3>
+        <div class="preview-frame" data-upload-preview><div class="preview-empty"><span class="preview-icon">▧</span><strong>Loading…</strong></div></div>
+      </aside>
     </div>
     <div class="form-actions"><button class="btn btn-outline" type="button" data-close>Close</button></div>
   `, { label: 'Student details' });
+  $('.modal', modal.element)?.classList.add('modal-wide');
   $('[data-close]', modal.element).addEventListener('click', modal.close);
+  await renderUploadPreview(student, modal.element);
 }
 
 function fillStudentForm(student) {
@@ -191,7 +231,7 @@ function fillStudentForm(student) {
   clearFieldErrors(form);
   const fields = [
     'name', 'roll_number', 'course', 'branch', 'semester', 'email', 'contact_number',
-    'date_of_birth', 'gender', 'address', 'marks', 'percentage', 'admission_year', 'photo_url',
+    'date_of_birth', 'gender', 'address', 'marks', 'percentage', 'admission_year',
   ];
   for (const field of fields) {
     const input = form.elements.namedItem(field);
@@ -200,6 +240,20 @@ function fillStudentForm(student) {
   $('#student-id').value = student?.id || '';
   $('#student-form-title').textContent = student ? `Edit ${student.name}` : 'Add a new student';
   $('#student-submit').textContent = student ? 'Save changes' : 'Save student';
+
+  const hint = $('#s-photo-hint');
+  if (hint) {
+    hint.textContent = 'JPG, PNG, WebP, GIF or PDF • max 2 MB';
+    if (student?.id) {
+      api(`/api/students/${encodeURIComponent(student.id)}/upload/info`)
+        .then(({ upload }) => {
+          if (upload?.has_upload) {
+            hint.textContent = `Current: ${upload.file_name} (${formatFileSize(upload.size)}). Choose a file to replace it.`;
+          }
+        })
+        .catch(() => { /* keep the default hint */ });
+    }
+  }
 }
 
 function setupStudentEvents() {
@@ -209,7 +263,9 @@ function setupStudentEvents() {
     if (!button) return;
     const student = state.students.items.find((item) => item.id === button.dataset.id);
     if (!student) return;
-    if (button.dataset.action === 'view') showStudentDetails(student);
+    if (button.dataset.action === 'view') {
+      showStudentDetails(student).catch((error) => dashboardError(error.message));
+    }
     if (button.dataset.action === 'edit') {
       fillStudentForm(student);
       location.hash = 'add-student';
@@ -284,9 +340,10 @@ function setupStudentEvents() {
     event.preventDefault();
     clearFieldErrors(studentForm);
     dashboardError('');
-    const payload = serializeForm(studentForm);
-    const id = payload.id;
-    delete payload.id;
+    const payload = new FormData(studentForm);
+    const id = payload.get('id');
+    payload.delete('id');
+    if (!$('#s-photo')?.files?.length) payload.delete('photo_file');
     const submit = $('#student-submit');
     setLoading(submit, true);
     try {

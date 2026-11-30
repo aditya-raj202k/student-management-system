@@ -300,6 +300,21 @@ table.data-table { width: 100%; border-collapse: collapse; min-width: 620px; }
 .detail-item { background: var(--surface-2); border-radius: 10px; padding: 11px 13px; }
 .detail-item span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
 .detail-item strong { color: var(--navy); font-size: 14px; word-break: break-word; }
+.modal-wide { width: min(100%, 940px); }
+.student-detail-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.9fr); gap: 20px; }
+.detail-preview { border-left: 1px solid var(--line); padding-left: 20px; min-width: 0; }
+.detail-preview h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 12px; }
+.preview-frame { display: flex; flex-direction: column; gap: 8px; min-height: 320px; }
+.preview-image, .preview-pdf { width: 100%; height: 300px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+.preview-image { object-fit: contain; }
+.preview-pdf { padding: 0; }
+.preview-empty { flex: 1; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); padding: 20px; }
+.preview-empty strong { color: var(--navy); font-size: 14px; }
+.preview-empty small { font-size: 12px; }
+.preview-icon { font-size: 30px; color: var(--blue); }
+.preview-name { font-size: 12px; color: var(--navy); word-break: break-all; }
+.preview-name span { color: var(--muted); }
+.preview-open { align-self: flex-start; }
 .toast-stack { position: fixed; right: 20px; bottom: 20px; z-index: 200; display: flex; flex-direction: column; gap: 10px; }
 .toast {
   min-width: 260px; max-width: 380px; background: #fff; border: 1px solid var(--line);
@@ -342,7 +357,8 @@ table.data-table { width: 100%; border-collapse: collapse; min-width: 620px; }
   .sidebar nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
   .sidebar .sidebar-label, .sidebar-user { display: none; }
   .dashboard-main { padding: 20px 14px; }
-  .form-grid, .detail-grid { grid-template-columns: 1fr; }
+  .form-grid, .detail-grid, .student-detail-layout { grid-template-columns: 1fr; }
+  .detail-preview { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 16px; }
   .toolbar .field, .toolbar .field.search-field { min-width: 100%; flex-basis: 100%; }
   .dashboard-cards { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr; }
