@@ -18,4 +18,5 @@ ENV NODE_ENV=production \
     CPP_BRIDGE_PATH=/app/cpp/build/student_validator
 
 EXPOSE 10000
-CMD ["npm", "start"]
+# The demo database is gitignored and excluded from the image, so seed it at boot.
+CMD ["sh", "-c", "npm run db:init && npm start"]

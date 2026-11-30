@@ -1,5 +1,6 @@
 # Render Blueprint — run in the project root.
-# Secrets are filled in the Render dashboard; nothing sensitive lives here.
+# Demo mode deployment: the service seeds its local SQLite database on boot.
+# Secrets are generated/stored on Render; nothing sensitive lives here.
 services:
   - type: web
     name: student-management-system
@@ -12,16 +13,10 @@ services:
       - key: PORT
         value: 10000
       - key: DB_MODE
-        value: supabase
+        value: demo
       - key: CPP_BRIDGE_PATH
         value: /app/cpp/build/student_validator
       - key: APP_URL
-        sync: false
+        value: https://student-management-system.onrender.com
       - key: SESSION_SECRET
-        sync: false
-      - key: SUPABASE_URL
-        sync: false
-      - key: SUPABASE_ANON_KEY
-        sync: false
-      - key: SUPABASE_SERVICE_ROLE_KEY
-        sync: false
+        generateValue: true
