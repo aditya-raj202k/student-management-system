@@ -1,21 +1,23 @@
-# Render Blueprint — run in the project root.
-# Demo mode deployment: the service seeds its local SQLite database on boot.
-# Secrets are generated/stored on Render; nothing sensitive lives here.
+# Render Blueprint — free Node runtime.
+# The C++ validator bridge is compiled during build; the demo database is
+# seeded at start. Secrets are generated/stored on Render, not in this file.
 services:
   - type: web
     name: student-management-system
-    runtime: docker
-    dockerfilePath: ./Dockerfile
+    runtime: node
+    plan: free
+    buildCommand: npm ci && bash cpp/compile.sh
+    startCommand: npm run db:init && npm start
     healthCheckPath: /api/health
     envVars:
+      - key: NODE_VERSION
+        value: "22"
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 10000
       - key: DB_MODE
         value: demo
       - key: CPP_BRIDGE_PATH
-        value: /app/cpp/build/student_validator
+        value: ./cpp/build/student_validator
       - key: APP_URL
         value: https://student-management-system.onrender.com
       - key: SESSION_SECRET
