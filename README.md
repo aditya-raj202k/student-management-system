@@ -208,9 +208,23 @@ Browser automation is not bundled. Chrome can be used manually at <http://localh
 
 ## 10. Deployment
 
+### Live deployment (demo mode)
+
+The application is deployed on Render at:
+
+**https://student-management-system-02g0.onrender.com**
+
+- Render service ID: `srv-dc6h0h7f3r2c73a2ou90`
+- Runtime: free Node plan; build compiles the C++ bridge, start seeds the demo SQLite database.
+- Mode: `demo` (seeded sample records). Data can reset on redeploy because the free plan has no persistent disk.
+- Auto-deploy is enabled from `main` on GitHub.
+- A daily uptime check runs at 09:00 Asia/Kolkata for 30 days and reports failures.
+
+> Render's free plan puts services to sleep after inactivity. The first request after a quiet period can take up to about a minute; subsequent requests are fast.
+
 ### Recommended: Render (frontend + API together)
 
-A `Dockerfile` and `render.yaml` are included. The Docker image installs `g++`, builds the C++ bridge, and starts the app. Set the environment variables from `.env.example` in the Render dashboard (never in the repository).
+`render.yaml` defines the free Node service above. `Dockerfile` is included for hosts that support Docker builds (Render's Docker runtime requires payment info, so the free deployment uses the Node runtime instead). Set secrets in the hosting dashboard, never in the repository.
 
 ### Optional: Vercel for static frontend
 
@@ -224,8 +238,8 @@ Vercel alone cannot run the Express API or compile the C++ bridge; use it only w
 
 - `.gitignore` — excludes `.env`, dependencies, local databases and build artefacts.
 - `.env.example` — complete environment template.
-- `Dockerfile` / `render.yaml` — backend deployment.
+- `Dockerfile` / `render.yaml` — deployment options.
 - `vercel.json.example` — optional static frontend proxy.
 - `PHASE_PROGRESS.md` — implementation status.
 
-No push, deployment or remote-data action has been performed.
+The repository was pushed to https://github.com/aditya-raj202k/student-management-system. No Supabase credentials were used in the live deployment.

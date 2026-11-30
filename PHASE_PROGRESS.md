@@ -68,16 +68,19 @@ Status: **all 12 phases implemented and tested locally**. No Git push or deploym
 - `tests/integration.test.js`: HTTP → API → logged C++ bridge → SQLite → public directory.
 - `npm test`: **31 passed, 0 failed** (C++ build + 4 suites).
 
-## Phase 12 — Documentation and deployment prep — COMPLETE
+## Phase 12 — Documentation and deployment — COMPLETE
 - `README.md`: setup, demo credentials, Supabase setup, API reference, security notes, testing and deployment.
 - `Dockerfile`, `.dockerignore`, `render.yaml` and `vercel.json.example` added.
 - `.gitignore` excludes `.env`, dependencies, databases and build artefacts.
-- No commit, push or remote deployment performed.
+- Pushed to `https://github.com/aditya-raj202k/student-management-system` on branch `main`.
+- Live on Render (free Node runtime, demo mode): `https://student-management-system-02g0.onrender.com`.
+- Daily uptime checks scheduled for 30 days at 09:00 Asia/Kolkata.
 
 ## Demo credentials
 - Admin: `admin@demo.local` / `Admin@12345`
 - Teacher: `teacher@demo.local` / `Teacher@123` / `TCH-DEMO-2026`
 
-## Known limitation
-- Supabase production mode cannot be live-tested without project credentials. The schema, seed, adapter and RLS policies are complete, but a real Supabase project must be connected before deployment.
+## Known limitations
+- The live deployment runs in demo mode because Supabase credentials were not provided. The schema, seed, adapter and RLS policies are complete, but a real Supabase project must be connected for persistent production data.
+- Render's free plan sleeps after inactivity; the first request after a quiet period may take up to about a minute.
 - Browser automation is not installed; browser-level behaviour was verified through HTTP/static tests and manual cURL checks.
