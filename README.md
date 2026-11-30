@@ -205,10 +205,10 @@ All errors use a consistent shape: `{ "ok": false, "error": { "code", "message",
 npm test
 ```
 
-Latest run: **33 tests passed, 0 failed**.
+Latest run: **34 tests passed, 0 failed**.
 
 - **API tests** — public privacy, login failures, teacher-code requirement, CRUD, duplicates, validation, search/filter/sort/pagination, teacher ownership, private photo/PDF upload (type, size, privacy, ownership and create-with-file flows), admin teacher management, code reset, activation, settings, messages, rate limiting.
-- **Frontend tests** — every page/asset over HTTP, all navigation links, directory privacy, dashboard sections/links, file-upload fields and right-side preview markup, labels, no inline handlers/secrets, responsive CSS states, 404 behaviour.
+- **Frontend tests** — every page/asset over HTTP, all navigation links, directory privacy, dashboard sections/links, file-upload fields and right-side preview markup, teacher-only code element guard, labels, no inline handlers/secrets, responsive CSS states, 404 behaviour.
 - **C++ tests** — original source hash preservation, bridge reuse of original functions, validator matrix, original program compilation and its add/search/modify/delete/file flows.
 - **Integration test** — a logging wrapper around the real C++ binary proves the backend actually invokes it, then verifies database persistence and public-directory privacy.
 

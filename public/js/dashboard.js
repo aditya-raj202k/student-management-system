@@ -598,7 +598,8 @@ function renderProfile() {
     target.innerHTML = details.map(([label, value]) => `
       <div class="detail-item"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value || '—')}</strong></div>`).join('');
   }
-  $('#my-code').textContent = user.teacher_code || '—';
+  const myCode = $('#my-code');
+  if (myCode) myCode.textContent = user.teacher_code || '—';
   $('#sidebar-name').textContent = user.full_name;
   $('#sidebar-email').textContent = user.email;
   $('#copy-code')?.addEventListener('click', async () => {

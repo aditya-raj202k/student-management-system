@@ -66,7 +66,7 @@ Status: **all 12 phases implemented and tested locally**. No Git push or deploym
 - `tests/frontend.test.js`: pages/assets over HTTP, links, privacy markup, dashboard sections, upload fields/right-side preview, labels, no inline handlers/secrets, responsive CSS.
 - `tests/cpp.test.js`: original file hashes, bridge reuse, validator matrix, original CLI add/search/modify/delete regression in a temp folder.
 - `tests/integration.test.js`: HTTP → API → logged C++ bridge → SQLite → public directory.
-- `npm test`: **33 passed, 0 failed** (C++ build + 4 suites).
+- `npm test`: **34 passed, 0 failed** (C++ build + 4 suites).
 
 ## Phase 12 — Documentation and deployment — COMPLETE
 - `README.md`: setup, demo credentials, Supabase setup, API reference, security notes, testing and deployment.
@@ -83,6 +83,7 @@ Status: **all 12 phases implemented and tested locally**. No Git push or deploym
 - `POST/PUT /api/students` accept an optional `photo_file`; dedicated upload, metadata, download and delete endpoints enforce the same server-side ownership/role checks.
 - Student detail view now shows the uploaded image or PDF in a right-side panel with file name/size and an open-file link.
 - Supabase schema adds the table, trigger, RLS policies and grants; existing Supabase projects must re-run `schema.sql`.
+- Fixed the admin dashboard hanging on “Preparing your dashboard…” by guarding the teacher-only `#my-code` element; added a regression test.
 
 ## Demo credentials
 - Admin: `admin@demo.local` / `Admin@12345`

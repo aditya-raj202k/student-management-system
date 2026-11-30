@@ -124,6 +124,16 @@ test('Frontend: pages, navigation, accessibility and privacy', async (t) => {
     }
   });
 
+  await t.test('admin dashboard does not break on the teacher-only code element', () => {
+    const admin = read('dashboard/admin.html');
+    const teacher = read('dashboard/teacher.html');
+    assert.ok(!admin.includes('id="my-code"'), 'admin page has no teacher-code box');
+    assert.ok(teacher.includes('id="my-code"'), 'teacher page has a teacher-code box');
+    const code = read('js/dashboard.js');
+    assert.ok(code.includes("const myCode = $('#my-code');"), 'dashboard JS must look up the code box safely');
+    assert.ok(code.includes('if (myCode)'), 'dashboard JS must guard the teacher-only code box');
+  });
+
   await t.test('student forms upload a photo/PDF and details preview it on the right', () => {
     for (const file of ['dashboard/teacher.html', 'dashboard/admin.html']) {
       const html = read(file);
